@@ -35,20 +35,21 @@ def calculate_doit_fees(total_price: float):
     """두잇 수수료 계산"""
     results = {}
     
-    # 투데이: 30% (중개수수료 + 배달료) + 3% (카드수수료)
-    today_fee = total_price * 0.30
+    # 투데이: 3% (중개수수료) + 3% (카드수수료) + 2,900원 (배달료)
+    today_broker = total_price * 0.03
     today_card = total_price * 0.03
-    today_vat = (today_fee + today_card) * 0.1
-    total_fee = today_fee + today_card + today_vat
+    today_delivery = 2900
+    today_vat = (today_broker + today_card + today_delivery) * 0.1
+    total_fee = today_broker + today_card + today_delivery + today_vat
     final_price = total_price - total_fee
     
     results['투데이'] = {
-        'broker_fee': today_fee,
-        'broker_rate': '30%',
+        'broker_fee': today_broker,
+        'broker_rate': '3%',
         'card_fee': today_card,
         'card_rate': '3%',
-        'delivery_fee': 0,  # 투데이는 중개수수료에 배달료 포함
-        'delivery_rate': '포함',
+        'delivery_fee': today_delivery,
+        'delivery_rate': '2,900원',
         'vat': today_vat,
         'total_fee': total_fee,
         'final_price': final_price
